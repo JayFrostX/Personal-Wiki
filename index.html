@@ -30,7 +30,90 @@
 :root[data-theme="dark"] .sao-tabs button.active{background:#b77912;color:#fff;border-color:#d9890d}
 .moderation-list{display:grid;gap:9px;margin-top:14px}.moderation-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.moderation-account{min-width:0;display:grid;gap:4px}.moderation-account strong,.moderation-account small{overflow-wrap:anywhere}.moderation-account small,.moderation-meta{color:var(--muted);font-size:12px}.moderation-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.moderation-actions .btn{white-space:nowrap}.moderation-scroll{max-height:58vh;overflow-y:auto;padding-right:4px;overscroll-behavior:contain}@media(max-width:600px){.moderation-row{align-items:flex-start;flex-direction:column}.moderation-actions{width:100%;justify-content:flex-end}}.account-menu{position:relative;display:inline-block;vertical-align:middle;margin-left:6px}.account-avatar{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;overflow:hidden;background:var(--panel);color:var(--ink);display:inline-grid;place-items:center;font-size:20px;vertical-align:middle}.account-avatar img{width:100%;height:100%;object-fit:cover;padding:0;display:block}.account-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:210px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;z-index:30}.account-dropdown-user{padding:10px 11px 12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis}.account-dropdown button{display:block;width:100%;text-align:left;padding:11px;border:0;border-radius:7px;background:transparent;color:var(--ink)}.account-dropdown button:hover{background:var(--bg)}.account-dropdown #logoutButton{color:#c34c4c}#themeToggle{min-width:40px;font-size:17px;line-height:1}
 @media(prefers-reduced-motion:no-preference){body,.side,.top,.card,.stat,.box,.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
-.home-wallpaper{position:relative;min-height:520px;padding:28px;border-radius:16px;background-color:var(--panel);background-size:100% 100%;background-position:center top;background-repeat:no-repeat;overflow:hidden}.home-wallpaper:before{display:none}.home-admin-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 22px}.home-admin-tools .btn{background:var(--panel)}.home-admin-tools input{max-width:230px}.home-wallpaper .stat{background:rgba(255,255,255,.88)}:root[data-theme="dark"] .home-wallpaper:before{display:none}:root[data-theme="dark"] .home-wallpaper .stat{background:rgba(27,36,50,.88)}@media(max-width:800px){.home-wallpaper{padding:20px;min-height:460px}}</style><link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script><script>try{document.documentElement.dataset.theme=localStorage.getItem("wiki-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script></head><body><div class="layout"><aside class="side"><div class="brand"><b>W</b> Jays Workload</div><button class="btn" id="home">⌂ Home</button><div class="label">ALL PAGES　<button class="btn" id="addPage">＋</button></div><nav class="nav" id="pages"></nav><small id="state">Public read-only preview</small></aside><main><header class="top"><span id="crumb">Workspace / Home</span><span><input id="search" placeholder="Search pages…"> <button class="btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button> <button id="adminAccess">Admin</button> <div class="account-menu" id="accountMenu"><button class="account-avatar" id="accountAvatar" type="button" aria-label="Open account menu" aria-expanded="false">♙</button><div class="account-dropdown hidden" id="accountDropdown"><div class="account-dropdown-user" id="accountDropdownUser">Account</div><button type="button" id="customizeProfile">Customize Profile</button><button type="button" id="openSettings">Settings</button><button type="button" id="moderationButton" class="hidden">Moderation</button><button type="button" id="logoutButton">Log Out</button></div></div><button id="account">Sign in</button></span></header><div class="content"><article id="view"></article><aside class="toc"><b>ON THIS PAGE</b><div id="toc"></div></aside></div></main></div>
+.home-wallpaper{position:relative;min-height:520px;padding:28px;border-radius:16px;background-color:var(--panel);background-size:100% 100%;background-position:center top;background-repeat:no-repeat;overflow:hidden}.home-wallpaper:before{display:none}.home-admin-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 22px}.home-admin-tools .btn{background:var(--panel)}.home-admin-tools input{max-width:230px}.home-wallpaper .stat{background:rgba(255,255,255,.88)}:root[data-theme="dark"] .home-wallpaper:before{display:none}:root[data-theme="dark"] .home-wallpaper .stat{background:rgba(27,36,50,.88)}@media(max-width:800px){.home-wallpaper{padding:20px;min-height:460px}}
+/* Mobile-first refinements */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden}
+button,.btn,.nav button,.account-dropdown button{min-height:42px;touch-action:manipulation}
+input,textarea,select{max-width:100%;font-size:16px}
+img,video,iframe{max-width:100%}
+.doc,.ql-editor{overflow-wrap:anywhere}
+.modal{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overflow-y:auto}
+@media(max-width:700px){
+.layout{display:flex;flex-direction:column;min-height:100vh}
+.side{position:sticky;top:0;z-index:15;padding:9px 12px 8px;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+.brand{font-size:16px;margin:0;align-self:center;white-space:nowrap}
+.side>#home{grid-column:2;grid-row:1;padding:7px 10px}
+.side>.label{grid-column:1/-1;grid-row:2;margin:2px 0 0;display:flex;align-items:center;justify-content:space-between}
+.side>.label .btn{min-height:32px;padding:3px 10px}
+.side>.nav{grid-column:1/-1;grid-row:3;display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:2px}
+.nav button{display:block;flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 11px}
+.side small{display:none}
+main{min-width:0;width:100%}
+.top{position:relative;min-height:58px;height:auto;padding:9px 12px;gap:9px;flex-wrap:wrap}
+.top>span:first-child{font-size:12px;min-width:0;flex:1 1 100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top>span:last-child{display:flex;align-items:center;gap:6px;flex:1 1 100%;min-width:0}
+.top input{width:auto;min-width:0;flex:1}
+.top button,.top .btn{padding:8px 10px}
+.content{display:block;padding:25px 16px;max-width:100%;width:100%}
+.content>article{min-width:0}
+.toc{display:none}
+h1{font-size:clamp(29px,8vw,38px);overflow-wrap:anywhere}
+h2{font-size:22px}
+.lead{font-size:16px}
+.stats,.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}
+.stat,.card{padding:13px}
+.home-wallpaper{min-height:0;padding:18px 14px;background-size:cover;background-position:center}
+.home-admin-tools{align-items:stretch}
+.home-admin-tools .btn{flex:1 1 auto}
+.home-admin-tools input{max-width:100%;width:100%}
+.toolbar{align-items:center;gap:8px}
+.doc{font-size:16px;line-height:1.75}
+.doc img{height:auto}
+.box{width:100%;max-width:100%;padding:18px;border-radius:13px}
+.modal{place-items:center}
+.editor-box.box{width:100%;height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);padding:12px;gap:9px}
+.editor-head{align-items:flex-start;flex-wrap:wrap}
+.editor-head>span{display:flex;flex-wrap:wrap;gap:5px}
+.editor-title{font-size:19px}
+#editor{min-height:220px}
+.ql-toolbar.ql-snow{overflow-x:auto;white-space:nowrap;padding:7px}
+.ql-toolbar.ql-snow .ql-formats{margin-right:8px}
+.ql-container.ql-snow{font-size:16px}
+.ql-editor{padding:18px 16px;min-height:180px}
+.editor-footer{align-items:flex-start;flex-direction:column}
+.editor-footer>.row{width:100%;justify-content:flex-end}
+.sao-shell{width:100%;max-width:100%}
+.profile-wrap{padding:10px;margin:0 -4px}
+.sao-head{padding:13px;flex-wrap:wrap}
+.sao-tabs{padding:9px;gap:5px;overflow-x:auto;flex-wrap:nowrap}
+.sao-tabs button{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:8px 10px}
+.sao-body{padding:11px}
+.sao-grid,.sao-fields{grid-template-columns:minmax(0,1fr)}
+.sao-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sao-actions{flex-wrap:wrap}
+.sao-actions button{flex:1}
+.moderation-scroll{max-height:55dvh}
+.moderation-row{align-items:stretch}
+.moderation-actions{justify-content:flex-start;flex-wrap:wrap}
+.account-dropdown{position:fixed;top:auto;right:10px;max-width:calc(100vw - 20px)}
+#settingsModal .box,#moderationModal .box,#authModal .box{max-height:calc(100dvh - 20px);overflow-y:auto}
+#authForm .row{justify-content:stretch}
+#authForm .row button{flex:1 1 42%}
+}
+@media(max-width:420px){
+.content{padding:20px 12px}
+.stats,.cards{grid-template-columns:1fr}
+.top>span:last-child{gap:4px}
+#adminAccess{font-size:13px;padding:7px 8px}
+.account-avatar{width:38px;height:38px}
+.sao-metrics{gap:5px}
+.sao-metrics div{padding:8px 5px}
+.editor-head h2{font-size:19px}
+}
+@media(hover:none){.nav button:hover,.account-dropdown button:hover{background:transparent}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style><link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script><script>try{document.documentElement.dataset.theme=localStorage.getItem("wiki-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script></head><body><div class="layout"><aside class="side"><div class="brand"><b>W</b> Jays Workload</div><button class="btn" id="home">⌂ Home</button><div class="label">ALL PAGES　<button class="btn" id="addPage">＋</button></div><nav class="nav" id="pages"></nav><small id="state">Public read-only preview</small></aside><main><header class="top"><span id="crumb">Workspace / Home</span><span><input id="search" placeholder="Search pages…"> <button class="btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button> <button id="adminAccess">Admin</button> <div class="account-menu" id="accountMenu"><button class="account-avatar" id="accountAvatar" type="button" aria-label="Open account menu" aria-expanded="false">♙</button><div class="account-dropdown hidden" id="accountDropdown"><div class="account-dropdown-user" id="accountDropdownUser">Account</div><button type="button" id="customizeProfile">Customize Profile</button><button type="button" id="openSettings">Settings</button><button type="button" id="moderationButton" class="hidden">Moderation</button><button type="button" id="logoutButton">Log Out</button></div></div><button id="account">Sign in</button></span></header><div class="content"><article id="view"></article><aside class="toc"><b>ON THIS PAGE</b><div id="toc"></div></aside></div></main></div>
 <div class="modal hidden" id="moderationModal"><section class="box" style="max-width:760px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column"><div class="editor-head"><div><h2>Account Moderation</h2><p class="sao-muted" style="margin:4px 0 0">Registered Wiki accounts and administrator access.</p></div><button type="button" class="btn" id="closeModeration">Close</button></div><input class="field" id="moderationSearch" placeholder="Search username or email…" style="margin:12px 0"><div class="moderation-meta" id="moderationSummary" aria-live="polite">Loading accounts…</div><div class="moderation-scroll"><div class="moderation-list" id="moderationList"></div></div><p class="msg" id="moderationMsg" aria-live="polite"></p></section></div><div class="modal hidden" id="settingsModal"><section class="box" style="max-width:560px;max-height:85vh;overflow-y:auto;overscroll-behavior:contain"><div class="editor-head"><h2>Account Settings</h2><button type="button" class="btn" id="closeSettings">Close</button></div><p class="sao-muted">Manage the login details connected to your account.</p><div class="sao-card" style="margin:14px 0"><h3 class="eyebrow">CHANGE USERNAME</h3><label>New username<input class="field" id="settingsUsername" minlength="3" maxlength="24" autocomplete="username" placeholder="Your new username"></label><button type="button" class="btn primary" id="saveUsername">Save username</button><p class="msg" id="usernameMsg" aria-live="polite"></p></div><div class="sao-card" style="margin:14px 0"><h3 class="eyebrow">CHANGE EMAIL</h3><label>New email address<input class="field" id="settingsEmail" type="email" autocomplete="email" placeholder="new@email.com"></label><button type="button" class="btn primary" id="saveEmail">Update email</button><p class="msg" id="emailMsg" aria-live="polite">Supabase may ask you to confirm the new address by email.</p></div><div class="sao-card" style="margin:14px 0"><h3 class="eyebrow">CHANGE PASSWORD</h3><label>New password<input class="field" id="settingsPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><label>Confirm new password<input class="field" id="settingsPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter new password"></label><button type="button" class="btn primary" id="savePassword">Update password</button><p class="msg" id="passwordMsg" aria-live="polite"></p></div></section></div><div class="modal hidden" id="authModal"><section class="box"><h2 id="authTitle">Sign in</h2><form id="authForm"><label>Email<input class="field" id="email" type="email" required></label><label id="usernameWrap" class="hidden">Username<input class="field" id="username" minlength="3" maxlength="24"></label><label id="adminWrap" class="hidden">Admin username, ID (example: JayFrost, 1210)<input class="field" id="adminIdentity"></label><label>Password<input class="field" id="password" type="password" minlength="8" required></label><p class="msg" id="msg"></p><div class="row"><button type="button" class="btn" id="closeAuth">Close</button><button type="button" class="btn" id="forgot">Forgot password</button><button type="button" class="btn" id="toggleMode">Create account</button><button class="btn primary">Continue</button></div></form></section></div>
 <div class="modal hidden" id="editModal"><section class="box editor-box"><div class="editor-head"><h2 id="editHeading">Create page</h2><span><button type="button" class="btn" id="undoEdit" title="Undo">↶ Undo</button> <button type="button" class="btn" id="redoEdit" title="Redo">↷ Redo</button> <span class="editor-status" id="editorStatus">Ready</span></span></div><input class="editor-title" id="title" placeholder="Untitled document" aria-label="Document title"><div id="editor"></div><div class="editor-footer"><span class="editor-status" id="wordCount">0 words</span><div class="row"><button class="btn" id="cancelEdit">Cancel</button><button class="btn primary" id="savePage">Save page</button></div></div></section></div>
 <script>
